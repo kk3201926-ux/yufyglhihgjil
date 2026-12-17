@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCC Gaming Universe</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cyan:#00eaff;--purple:#a238ff;--pink:#ff36c7}
+html{scroll-behavior:smooth}
+body{background:#030510;color:white;font-family:Inter,sans-serif;overflow-x:hidden;position:relative}
+body:before{content:"";position:fixed;inset:-40%;z-index:-3;pointer-events:none;background:radial-gradient(circle at 20% 30%,#00e5ff55,transparent 25%),radial-gradient(circle at 75% 25%,#a238ff66,transparent 25%),radial-gradient(circle at 50% 80%,#ff36c755,transparent 30%);filter:blur(75px);animation:neonMove 10s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(#00d9ff0b 1px,transparent 1px),linear-gradient(90deg,#00d9ff0b 1px,transparent 1px);background-size:45px 45px}
+@keyframes neonMove{0%{transform:translate(-5%,-3%) scale(1)}50%{transform:translate(5%,4%) scale(1.15)}100%{transform:translate(-2%,6%) scale(1.05)}}
+
+header{height:75px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#080b1def;border-bottom:1px solid #00d9ff55;position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+.logo{font:900 20px Orbitron;color:var(--cyan);text-shadow:0 0 15px var(--cyan)}
+.logo span{color:white}
+nav{display:flex;gap:22px}
+nav a{color:#eee;text-decoration:none;font-size:12px}
+nav a:hover{color:var(--cyan)}
+
+.hero{min-height:560px;padding:65px 7%;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:30px;position:relative}
+.tag{color:var(--cyan);letter-spacing:4px;font-size:11px;font-weight:800}
+.hero h1{font:900 clamp(38px,5.4vw,65px) Orbitron;line-height:1.18;margin:20px 0}
+.hero h1 span{color:var(--cyan);text-shadow:0 0 25px #00d9ff99}
+.hero p{color:#c0c8df;line-height:1.8;max-width:480px;font-size:14px}
+.main-btn{display:inline-block;margin-top:25px;padding:15px 25px;border-radius:8px;background:linear-gradient(100deg,#00a9db,#803aff,#d52bc5);color:white;text-decoration:none;font-weight:900;box-shadow:0 0 25px #00d9ff66}
+.stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.stats strong{display:block;font:800 20px Orbitron;color:var(--cyan)}
+.stats small{font-size:10px;color:#aab2ca}
+
+.setup{min-height:390px;display:flex;align-items:center;justify-content:center;gap:18px;position:relative;perspective:1000px}
+.setup:before{content:"";position:absolute;width:350px;height:350px;border:1px solid #00eaff55;border-radius:50%;box-shadow:0 0 40px #00eaff33,inset 0 0 40px #a238ff22;animation:ringPulse 4s ease-in-out infinite alternate}
+@keyframes ringPulse{from{transform:scale(.9);opacity:.5}to{transform:scale(1.12);opacity:1}}
+.pc-case{width:185px;height:285px;flex-shrink:0;border:2px solid #5e62ff;border-radius:18px;background:linear-gradient(145deg,#202442,#080b18 70%);box-shadow:0 0 15px #00eaff,0 0 35px #883bff88,inset 0 0 20px #00eaff22;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;animation:pcGlow 3s infinite alternate;z-index:2}
+@keyframes pcGlow{0%{box-shadow:0 0 12px #00eaff,0 0 25px #883bff55}50%{box-shadow:0 0 25px #ff36c7,0 0 55px #883bff}100%{box-shadow:0 0 25px #00eaff,0 0 55px #00eaff88}}
+.pc-brand{font:900 11px Orbitron;color:var(--cyan);letter-spacing:3px}
+.fan{width:82px;height:82px;border:5px solid var(--cyan);border-radius:50%;position:relative;background:radial-gradient(circle,#171c35 25%,transparent 27%);box-shadow:0 0 12px var(--cyan),inset 0 0 15px var(--purple);animation:fanRotate 2s linear infinite,fanGlow 3s infinite alternate}
+.fan:before{content:"";position:absolute;inset:12px;border:4px dashed var(--pink);border-radius:50%}
+.fan:after{content:"";position:absolute;width:13px;height:13px;background:white;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+@keyframes fanRotate{to{transform:rotate(360deg)}}
+@keyframes fanGlow{to{filter:hue-rotate(180deg)}}
+.pc-strip{width:75%;height:4px;border-radius:10px;background:var(--cyan);box-shadow:0 0 15px var(--cyan);animation:strip 2s infinite alternate}
+@keyframes strip{to{background:var(--pink);box-shadow:0 0 20px var(--pink)}}
+
+.controller-wrap{width:180px;position:relative;z-index:3;animation:controllerFloat 3s ease-in-out infinite}
+@keyframes controllerFloat{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-15px) rotate(5deg)}}
+.controller{width:180px;height:110px;position:relative;background:linear-gradient(145deg,#303653,#101426);border:3px solid var(--cyan);border-radius:35px 35px 55px 55px;box-shadow:0 0 12px var(--cyan),0 0 30px var(--purple);animation:controllerGlow 3s infinite alternate}
+@keyframes controllerGlow{0%{border-color:var(--cyan);filter:drop-shadow(0 0 8px var(--cyan))}50%{border-color:var(--pink);filter:drop-shadow(0 0 15px var(--pink))}100%{border-color:var(--purple);filter:drop-shadow(0 0 15px var(--purple))}}
+.dpad{position:absolute;left:23px;top:34px;width:42px;height:42px}
+.dpad:before,.dpad:after{content:"";position:absolute;background:#cbd8ef;border-radius:4px;box-shadow:0 0 8px var(--cyan)}
+.dpad:before{width:14px;height:42px;left:14px}
+.dpad:after{height:14px;width:42px;top:14px}
+.buttons{position:absolute;right:22px;top:27px;width:53px;height:53px}
+.btn{width:14px;height:14px;border-radius:50%;position:absolute;box-shadow:0 0 12px currentColor;animation:buttonGlow 1.5s infinite alternate}
+.b1{background:#ff3a83;color:#ff3a83;top:0;left:20px}
+.b2{background:#00eaff;color:#00eaff;top:20px;left:0}
+.b3{background:#a238ff;color:#a238ff;top:20px;left:40px}
+.b4{background:#ffe54a;color:#ffe54a;top:40px;left:20px}
+@keyframes buttonGlow{to{filter:brightness(2);transform:scale(1.2)}}
+.controller-center{position:absolute;top:45px;left:76px;width:25px;height:12px;border-radius:10px;background:#00eaff;box-shadow:0 0 12px #00eaff}
+.controller-handle{position:absolute;bottom:-14px;width:37px;height:34px;background:#171c30;border:2px solid #a238ff;border-radius:8px 8px 22px 22px}
+.controller-handle.left{left:17px;transform:rotate(12deg)}
+.controller-handle.right{right:17px;transform:rotate(-12deg)}
+
+.section{padding:65px 6%;position:relative}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font:800 clamp(25px,4vw,36px) Orbitron;margin-top:12px}
+.heading h2 span{color:var(--cyan);text-shadow:0 0 18px #00d9ff77}
+.heading p{color:#aab2ca;font-size:13px;margin-top:10px}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.controls button,.controls input{padding:12px 17px;background:#10162b;border:1px solid #35416a;color:white;border-radius:7px}
+.controls button{cursor:pointer;font-weight:800}
+.controls button.active,.controls button:hover{background:linear-gradient(90deg,#007fae,#7938d8);border-color:var(--cyan)}
+.controls input{outline:none}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{overflow:hidden;position:relative;border-radius:13px;background:linear-gradient(145deg,#171c36,#090d1b);border:1px solid #303d65;transition:.3s}
+.card:hover{transform:translateY(-7px);border-color:var(--cyan);box-shadow:0 0 25px #00d9ff44}
+.photo{height:185px;position:relative;overflow:hidden;background:#11172d}
+.photo img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.card:hover .photo img{transform:scale(1.1)}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#050817dd)}
+.type{position:absolute;top:11px;right:11px;z-index:2;background:var(--cyan);color:#06101a;padding:7px 12px;border-radius:5px;font:900 11px Orbitron}
+.type.three{background:var(--purple);color:white}
+.photo-label{position:absolute;bottom:12px;left:12px;z-index:2;font:900 16px Orbitron}
+.card-body{padding:15px}
+.card-body h3{font:700 12px Orbitron}
+.card-body p{font-size:11px;color:#9ba6c2;margin-top:8px}
+.price{font-size:20px;color:var(--cyan);font-weight:900;margin:14px 0}
+.buy{width:100%;padding:12px;border:0;border-radius:7px;background:linear-gradient(90deg,#00a9db,#823cff);color:white;font-weight:900;cursor:pointer}
+.buy:hover{box-shadow:0 0 18px #00d9ff77}
+
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gallery img{width:100%;height:220px;object-fit:cover;border-radius:12px;border:1px solid #35416a;transition:.3s}
+.gallery img:hover{transform:scale(1.025)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{padding:28px;text-align:center;border:1px solid #303d65;border-radius:12px;background:linear-gradient(145deg,#171c36,#090d1b);transition:.3s}
+.feature:hover{border-color:var(--cyan);box-shadow:0 0 20px #00d9ff44;transform:translateY(-5px)}
+.feature .icon{font-size:35px}
+.feature h3{font:800 13px Orbitron;margin:15px 0 8px}
+.feature p{font-size:12px;color:#9ba6c2;line-height:1.7}
+footer{padding:35px 15px;text-align:center;background:#080b18;border-top:1px solid #263858;color:#929bb5}
+footer strong{font:800 17px Orbitron;color:var(--cyan)}
+
+.modal{display:none;position:fixed;inset:0;background:#000e;z-index:50;align-items:center;justify-content:center;padding:15px;overflow-y:auto}
+.modal-box{width:100%;max-width:390px;background:#10162b;border:1px solid var(--cyan);border-radius:15px;padding:25px;text-align:center;box-shadow:0 0 35px #00d9ff44;margin:auto}
+.modal-box h2{font:800 20px Orbitron;margin-bottom:12px}
+.modal-box p{font-size:13px;color:#bdc5db;line-height:1.7;margin:10px 0}
+.modal-box button{margin-top:12px;width:100%;padding:13px;border:0;border-radius:7px;background:linear-gradient(90deg,#00a9db,#823cff);color:white;font-weight:900;cursor:pointer}
+.modal-box .close{background:#34394c}
+.qr-frame{background:white;padding:12px;border-radius:12px;max-width:250px;margin:15px auto;box-shadow:0 0 25px #00eaff}
+.qr-frame img{width:100%;display:block}
+.timer{font:900 34px Orbitron;color:var(--cyan);text-shadow:0 0 15px var(--cyan);margin:15px 0}
+.telegram{display:block;background:#168bd0;color:white;text-decoration:none;padding:14px;border-radius:8px;font-weight:900;margin-top:18px;box-shadow:0 0 15px #168bd0}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){
+header{padding:0 4%;height:65px}
+nav{gap:10px}nav a{font-size:9px}
+.logo{font-size:16px}
+.hero{grid-template-columns:1fr;padding:45px 6%}
+.setup{min-height:330px;gap:12px}
+.pc-case{width:145px;height:245px}
+.fan{width:65px;height:65px}
+.controller-wrap{width:145px;transform:scale(.85)}
+.grid{grid-template-columns:repeat(2,1fr);gap:11px}
+.photo{height:140px}
+.section{padding:48px 4%}
+.card-body{padding:11px}
+.card-body h3{font-size:10px}
+.gallery{grid-template-columns:1fr 1fr}
+.gallery img{height:145px}
+.features{grid-template-columns:1fr}
+}
+@media(max-width:370px){.setup{transform:scale(.88)}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">CCC <span>UNIVERSE</span></div>
+ <nav>
+  <a href="#home">HOME</a>
+  <a href="#cards">CARDS</a>
+  <a href="#gallery">GALLERY</a>
+  <a href="#about">ABOUT</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <div>
+  <div class="tag">WELCOME TO THE FUTURE</div>
+  <h1>CCC GAMING<br><span>UNIVERSE</span></h1>
+  <p>Enter the ultimate gaming universe. Explore 2D and 3D gaming collectibles with a futuristic RGB gaming experience.</p>
+  <a class="main-btn" href="#cards">EXPLORE COLLECTION ↗</a>
+  <div class="stats">
+   <div><strong>30+</strong><small>COLLECTIBLES</small></div>
+   <div><strong>2D / 3D</strong><small>CATEGORIES</small></div>
+   <div><strong>RGB</strong><small>GAMING STYLE</small></div>
+  </div>
+ </div>
+ <div class="setup">
+  <div class="pc-case">
+   <div class="pc-brand">CCC GAMING</div>
+   <div class="fan"></div><div class="fan"></div>
+   <div class="pc-strip"></div>
+  </div>
+  <div class="controller-wrap">
+   <div class="controller">
+    <div class="dpad"></div>
+    <div class="buttons">
+     <i class="btn b1"></i><i class="btn b2"></i>
+     <i class="btn b3"></i><i class="btn b4"></i>
+    </div>
+    <div class="controller-center"></div>
+    <div class="controller-handle left"></div>
+    <div class="controller-handle right"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="cards">
+ <div class="heading">
+  <div class="tag">THE COLLECTION</div>
+  <h2>DISCOVER <span>YOUR CARDS</span></h2>
+  <p>Explore our gaming collection.</p>
+ </div>
+ <div class="controls">
+  <button class="active" onclick="filterCards('all',this)">ALL CARDS</button>
+  <button onclick="filterCards('2D',this)">2D CARDS</button>
+  <button onclick="filterCards('3D',this)">3D CARDS</button>
+  <input id="search" placeholder="Search cards..." oninput="searchCards()">
+ </div>
+ <div class="grid" id="cardGrid"></div>
+</section>
+
+<section class="section" id="gallery">
+ <div class="heading">
+  <div class="tag">GAMING GALLERY</div>
+  <h2>GAMING <span>SETUP</span></h2>
+  <p>Gaming PCs, controllers and RGB gear.</p>
+ </div>
+ <div class="gallery">
+  <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=85" alt="RGB gaming PC">
+  <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=700&q=85" alt="Gaming desk">
+  <img src="https://images.unsplash.com/photo-1603481546238-487240415921?auto=format&fit=crop&w=700&q=85" alt="Gaming accessories">
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="heading">
+  <div class="tag">WHY CCC UNIVERSE</div>
+  <h2>LEVEL UP YOUR <span>COLLECTION</span></h2>
+ </div>
+ <div class="features">
+  <div class="feature"><div class="icon">🎮</div><h3>GAMING STYLE</h3><p>Futuristic gaming inspired collectibles.</p></div>
+  <div class="feature"><div class="icon">💎</div><h3>2D & 3D CARDS</h3><p>Discover two unique collectible categories.</p></div>
+  <div class="feature"><div class="icon">⚡</div><h3>NEON EXPERIENCE</h3><p>Enjoy a glowing digital gaming universe.</p></div>
+ </div>
+</section>
+
+<footer>
+ <strong>CCC GAMING UNIVERSE</strong>
+ <p style="margin-top:12px">Play • Collect • Create</p>
+ <p style="margin-top:8px">© 2026 CCC Universe</p>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="buyModal">
+ <div class="modal-box">
+  <h2 id="selectedName">PRODUCT</h2>
+  <p id="selectedPrice"></p>
+  <p>Continue to the payment screen.</p>
+  <button onclick="showPayment()">CONTINUE TO PAYMENT</button>
+  <button class="close" onclick="closeModal()">CLOSE</button>
+ </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal" id="paymentModal">
+ <div class="modal-box">
+  <h2>CCC PAYMENT</h2>
+  <p>SCAN QR CODE TO PAY</p>
+  <div class="qr-frame">
+   <img src="https://i.ibb.co/SwSdSNBC/IMG-4933.png" alt="Payment QR Code">
+  </div>
+  <div class="timer" id="paymentTimer">02:00</div>
+  <p>Payment session countdown</p>
+  <a class="telegram" href="https://t.me/sharkcarding" target="_blank" rel="noopener">
+   TELEGRAM CUSTOMER SUPPORT
+  </a>
+  <button class="close" onclick="closePayment()">CLOSE</button>
+ </div>
+</div>
+
+<script>
+const prices=[
+4000,4800,5500,6200,7000,7800,8500,9200,10000,11500,
+12800,14000,15500,17000,18500,20000,21500,23000,24500,26000,
+27500,29000,30500,32000,33500,35000,36500,38000,39000,40000
+];
+
+const imageURL="https://i.ibb.co/gZR2W3H0/IMG-4930.png";
+
+const products=Array.from({length:30},(_,i)=>({
+ id:i+1,
+ type:i<15?"2D":"3D",
+ price:prices[i],
+ name:(i<15?"2D":"3D")+" CCC COLLECTIBLE #"+(i%15+1)
+}));
+
+function renderCards(list){
+ document.getElementById("cardGrid").innerHTML=list.map(p=>`
+ <div class="card">
+  <div class="photo">
+   <img src="${imageURL}" alt="CCC collectible">
+   <span class="type ${p.type==="3D"?"three":""}">${p.type}</span>
+   <div class="photo-label">${p.type} • CCC</div>
+  </div>
+  <div class="card-body">
+   <h3>${p.name}</h3>
+   <p>Gaming Universe collectible</p>
+   <div class="price">₹${p.price.toLocaleString("en-IN")}</div>
+   <button class="buy" onclick="buyNow(${p.id})">BUY NOW</button>
+  </div>
+ </div>`).join("");
+}
+
+function buyNow(id){
+ const p=products.find(x=>x.id===id);
+ document.getElementById("selectedName").textContent=p.name;
+ document.getElementById("selectedPrice").textContent="Price: ₹"+p.price.toLocaleString("en-IN");
+ document.getElementById("buyModal").style.display="flex";
+}
+
+function showPayment(){
+ document.getElementById("buyModal").style.display="none";
+ document.getElementById("paymentModal").style.display="flex";
+ clearInterval(paymentInterval);
+ let time=120;
+
+ function updateTimer(){
+  const min=Math.floor(time/60);
+  const sec=time%60;
+  document.getElementById("paymentTimer").textContent=
+   String(min).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+
+  if(time<=0){
+   clearInterval(paymentInterval);
+   document.getElementById("paymentTimer").textContent="TIME UP";
+   return;
+  }
+  time--;
+ }
+ updateTimer();
+ paymentInterval=setInterval(updateTimer,1000);
+}
+
+let paymentInterval=null;
+
+function closeModal(){
+ document.getElementById("buyModal").style.display="none";
+}
+
+function closePayment(){
+ clearInterval(paymentInterval);
+ document.getElementById("paymentModal").style.display="none";
+}
+
+function filterCards(type,btn){
+ document.querySelectorAll(".controls button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ document.getElementById("search").value="";
+ renderCards(type==="all"?products:products.filter(p=>p.type===type));
+}
+
+function searchCards(){
+ const q=document.getElementById("search").value.toLowerCase();
+ renderCards(products.filter(p=>p.name.toLowerCase().includes(q)));
+}
+
+renderCards(products);
+</script>
+</body>
+</html>
